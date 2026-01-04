@@ -1,0 +1,11 @@
+# Environment variables (contains API keys)
+.env
+
+# Dependencies
+node_modules/
+
+# Firebase cache
+.firebase/
+
+# macOS
+.DS_Store

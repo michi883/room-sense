@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room Sense</title>
+  <meta name="description"
+    content="AI-native performance laboratory for comedians. Turn your scripts into high-impact live performances.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>🎭 Room Sense</h1>
+      <p class="tagline">AI Performance Laboratory</p>
+    </header>
+
+    <main>
+      <!-- Set Upload Section -->
+      <section class="section set-section">
+        <div class="section-header">
+          <h2>📜 Your Set</h2>
+          <span class="hint">Paste your 5-minute set below</span>
+        </div>
+        <textarea id="set-input" class="set-input" placeholder="Paste your comedy set here...
+
+Example:
+So I've been trying to learn to code lately. You know what's wild? Programmers have this thing called 'rubber duck debugging' where they explain their code to a rubber duck to find bugs. I tried it. The duck just stared at me. Now I have a therapy duck AND broken code.
+
+..."></textarea>
+        <button id="analyze-btn" class="btn-analyze">
+          <span class="btn-text">🔍 Analyze Set</span>
+          <span class="btn-loading" style="display: none;">Analyzing...</span>
+        </button>
+      </section>
+
+      <!-- Analysis Results (hidden until analyzed) -->
+      <section class="section analysis-section" id="analysis-section" style="display: none;">
+        <div class="section-header">
+          <h2>🧠 Master Analysis</h2>
+          <button id="toggle-analysis" class="btn-toggle">Show</button>
+        </div>
+        <div class="analysis-content" id="analysis-content" style="display: none;"></div>
+      </section>
+
+      <!-- Agent Selection -->
+      <section class="section agent-section" id="agent-section" style="display: none;">
+        <div class="section-header">
+          <h2>🎙️ Live Agents</h2>
+          <span class="hint">Switch between specialists instantly</span>
+        </div>
+        <div class="agent-grid" id="agent-group">
+          <button class="agent-chip active" data-id="the-prospector">
+            <span class="agent-icon">💎</span>
+            <span class="agent-name">The Prospector</span>
+            <span class="agent-role">Premise</span>
+          </button>
+          <button class="agent-chip" data-id="the-builder">
+            <span class="agent-icon">🧱</span>
+            <span class="agent-name">The Builder</span>
+            <span class="agent-role">Structure</span>
+          </button>
+          <button class="agent-chip" data-id="the-surgeon">
+            <span class="agent-icon">✂️</span>
+            <span class="agent-name">The Surgeon</span>
+            <span class="agent-role">Efficiency</span>
+          </button>
+          <button class="agent-chip" data-id="the-closer">
+            <span class="agent-icon">🎭</span>
+            <span class="agent-name">The Closer</span>
+            <span class="agent-role">Performance</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Transcript -->
+      <div class="transcript" id="transcript" style="display: none;"></div>
+
+      <!-- Controls -->
+      <div class="controls" id="controls" style="display: none;">
+        <button id="connect-btn" class="btn-primary">Start Session</button>
+        <p class="status" id="status">Ready</p>
+      </div>
+    </main>
+
+    <footer>
+      <p>Powered by Gemini 2.5 Flash & Gemini 3 Flash</p>
+    </footer>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

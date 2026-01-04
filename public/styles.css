@@ -1,0 +1,573 @@
+/* Room Sense - AI Performance Laboratory */
+
+:root {
+  --bg: #0a0a0f;
+  --bg-elevated: #12121a;
+  --card: rgba(255, 255, 255, 0.03);
+  --card-hover: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(255, 255, 255, 0.2);
+  --text: #ffffff;
+  --text-dim: rgba(255, 255, 255, 0.6);
+  --text-muted: rgba(255, 255, 255, 0.4);
+
+  /* Agent colors */
+  --prospector: #60a5fa;
+  --builder: #f87171;
+  --surgeon: #a78bfa;
+  --closer: #4ade80;
+
+  --accent: linear-gradient(135deg, #6366f1, #8b5cf6);
+  --danger: linear-gradient(135deg, #ef4444, #f97316);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+  line-height: 1.5;
+}
+
+.container {
+  max-width: 640px;
+  width: 100%;
+}
+
+/* Header */
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.25rem;
+}
+
+.tagline {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* Sections */
+.section {
+  margin-bottom: 1.5rem;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.section-header h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Set Input */
+.set-input {
+  width: 100%;
+  min-height: 180px;
+  padding: 1rem;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 0.9rem;
+  font-family: inherit;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.set-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.set-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn-analyze {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.875rem 1.5rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn-analyze:hover {
+  transform: translateY(-1px);
+}
+
+.btn-analyze:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-toggle {
+  padding: 0.35rem 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.btn-toggle:hover {
+  background: var(--card-hover);
+}
+
+/* Analysis Content */
+.analysis-content {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* Preamble (intro text before sections) */
+.analysis-preamble {
+  padding-bottom: 0.75rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Analysis Title */
+.analysis-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Analysis Items */
+.analysis-item {
+  margin: 0.5rem 0;
+  padding: 0.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 6px;
+}
+
+.analysis-item strong {
+  color: var(--text);
+  margin-right: 0.5rem;
+}
+
+.analysis-item-text {
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+/* Collapsible Sections */
+.analysis-section {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  background: rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.analysis-section:last-child {
+  margin-bottom: 0;
+}
+
+.analysis-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s;
+  list-style: none;
+}
+
+.analysis-section-header::-webkit-details-marker {
+  display: none;
+}
+
+.analysis-section-header::before {
+  content: "▶";
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  transition: transform 0.2s;
+}
+
+.analysis-section[open] .analysis-section-header::before {
+  transform: rotate(90deg);
+}
+
+.analysis-section-header:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.analysis-section-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--accent);
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+}
+
+.analysis-section-title {
+  font-weight: 600;
+  color: var(--text);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
+}
+
+.analysis-section-content {
+  padding: 0 1rem 1rem 1rem;
+  animation: slideDown 0.2s ease-out;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.analysis-content p {
+  margin: 0 0 0.75rem 0;
+}
+
+.analysis-content p:last-child {
+  margin-bottom: 0;
+}
+
+.analysis-content strong {
+  color: var(--text);
+}
+
+.analysis-content em {
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* Analysis Headers */
+.analysis-h2 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  margin: 1.25rem 0 0.5rem 0;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.analysis-h2:first-child {
+  margin-top: 0;
+}
+
+/* Sub-headers (non-numbered headers inside sections) */
+.analysis-subheader {
+  font-weight: 600;
+  color: var(--text);
+  margin: 0.75rem 0 0.35rem 0;
+  font-size: 0.85rem;
+}
+
+/* Bullet Points */
+.analysis-bullet {
+  position: relative;
+  padding-left: 1rem;
+  margin: 0.35rem 0;
+  color: var(--text-dim);
+}
+
+.analysis-bullet::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--text-muted);
+}
+
+.analysis-bullet-nested {
+  margin-left: 1rem;
+  font-size: 0.8rem;
+}
+
+.analysis-bullet-nested::before {
+  content: "◦";
+}
+
+/* Rating Badges */
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-left: 0.25rem;
+}
+
+.badge-good {
+  background: rgba(74, 222, 128, 0.15);
+  color: var(--crowd);
+}
+
+.badge-warn {
+  background: rgba(251, 191, 36, 0.15);
+  color: var(--tag);
+}
+
+.badge-bad {
+  background: rgba(248, 113, 113, 0.15);
+  color: var(--hack);
+}
+
+/* Analysis Lines & Elements */
+.analysis-line {
+  margin: 0.35rem 0;
+  color: var(--text-dim);
+}
+
+.analysis-hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0.75rem 0;
+}
+
+.analysis-code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-family: 'SF Mono', Monaco, monospace;
+  font-size: 0.8rem;
+}
+
+/* Agent Grid */
+.agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem;
+}
+
+.agent-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.875rem 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.agent-chip:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.agent-icon {
+  font-size: 1.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.agent-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.125rem;
+}
+
+.agent-role {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Agent active states */
+.agent-chip.active[data-id="the-prospector"] {
+  border-color: var(--prospector);
+  background: rgba(96, 165, 250, 0.15);
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.3);
+}
+
+.agent-chip.active[data-id="the-builder"] {
+  border-color: var(--builder);
+  background: rgba(248, 113, 113, 0.15);
+  box-shadow: 0 0 12px rgba(248, 113, 113, 0.3);
+}
+
+.agent-chip.active[data-id="the-surgeon"] {
+  border-color: var(--surgeon);
+  background: rgba(167, 139, 250, 0.15);
+  box-shadow: 0 0 12px rgba(167, 139, 250, 0.3);
+}
+
+.agent-chip.active[data-id="the-closer"] {
+  border-color: var(--closer);
+  background: rgba(74, 222, 128, 0.15);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
+}
+
+/* Transcript */
+.transcript {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  height: 220px;
+  overflow-y: auto;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+}
+
+.transcript:empty::before {
+  content: "Conversation will appear here...";
+  color: var(--text-muted);
+}
+
+.transcript-line {
+  margin-bottom: 0.5rem;
+  padding: 0.25rem 0;
+}
+
+.speaker-you {
+  color: #fbbf24;
+  font-weight: 600;
+}
+
+.speaker-ai {
+  font-weight: 600;
+}
+
+/* Agent-specific speaker colors */
+.speaker-the-prospector {
+  color: var(--prospector);
+}
+
+.speaker-the-builder {
+  color: var(--builder);
+}
+
+.speaker-the-surgeon {
+  color: var(--surgeon);
+}
+
+.speaker-the-closer {
+  color: var(--closer);
+}
+
+/* Controls */
+.controls {
+  text-align: center;
+}
+
+.btn-primary {
+  padding: 0.875rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  font-family: inherit;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+}
+
+.btn-primary.active {
+  background: var(--danger);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.status {
+  margin-top: 0.75rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  body {
+    padding: 1rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .agent-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
